@@ -1,0 +1,4 @@
+model_key,model,loss_function,accuracy,precision,recall,f1_score,val_recon_mse,test_recon_mse,test_normal_recon_mse,test_anomaly_recon_mse,val_recon_mae,test_recon_mae,test_normal_recon_mae,test_anomaly_recon_mae,threshold_p95,training_time_sec,iterations,tn,fp,fn,tp
+mse,Model A (MSE),MeanSquaredError,0.973333,0.925926,1.0,0.961538,0.040306,6.254814,0.040311,18.683819,0.148784,1.193548,0.147838,3.284968,0.111623,2.1522,660,288,12,0,150
+mae,Model B (MAE),MeanAbsoluteError,0.966667,0.909091,1.0,0.952381,0.046339,6.304349,0.045571,18.821906,0.158477,1.167135,0.155514,3.190376,0.115786,2.0455,660,285,15,0,150
+huber,Model C (Huber),Huber (delta=1.0),0.973333,0.925926,1.0,0.961538,0.040891,6.218351,0.040009,18.575036,0.149635,1.18526,0.15001,3.255759,0.111945,2.0551,660,288,12,0,150

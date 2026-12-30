@@ -1,0 +1,56 @@
+# Python önbellekleri ve derlenmiş dosyalar
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Sanal ortamlar
+.venv/
+venv/
+env/
+ENV/
+
+# Paketleme ve dağıtım
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Test, lint ve tip kontrol önbellekleri
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE ve editör ayarları
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# İşletim sistemi ve geçici dosyalar
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.log
+
+# Not: Teslim çıktıları (data/, models/, outputs/, config.json) kasıtlı olarak hariç tutulmamıştır.

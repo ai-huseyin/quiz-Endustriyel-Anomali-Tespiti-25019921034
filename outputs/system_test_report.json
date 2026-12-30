@@ -1,0 +1,89 @@
+{
+  "model_label": "Model A (MSE)",
+  "threshold": 0.1116227659966714,
+  "total_scenarios": 8,
+  "passed_scenarios": 8,
+  "all_passed": true,
+  "scenarios": [
+    {
+      "scenario_id": 1,
+      "name": "Normal çalışma değerleri",
+      "passed": true,
+      "expected": "Normal (is_anomaly=0, hata <= eşik)",
+      "actual": "Normal (is_anomaly=0)",
+      "reconstruction_error": 0.005712129660664794,
+      "threshold": 0.1116227659966714,
+      "details": "Tüm sensörler normal çalışma sınırları içindedir."
+    },
+    {
+      "scenario_id": 2,
+      "name": "Aşırı sıcaklık",
+      "passed": true,
+      "expected": "Anomali (is_anomaly=1, hata > eşik)",
+      "actual": "Anomali (is_anomaly=1)",
+      "reconstruction_error": 20.984375036965982,
+      "threshold": 0.1116227659966714,
+      "details": "Temperature=110.0 C normal üst sınırın (65 C) oldukça üzerindedir."
+    },
+    {
+      "scenario_id": 3,
+      "name": "Yüksek titreşim",
+      "passed": true,
+      "expected": "Anomali (is_anomaly=1, hata > eşik)",
+      "actual": "Anomali (is_anomaly=1)",
+      "reconstruction_error": 51.98165574971386,
+      "threshold": 0.1116227659966714,
+      "details": "Vibration=4.80 normal üst sınırın (1.50) çok üzerindedir."
+    },
+    {
+      "scenario_id": 4,
+      "name": "Negatif motor devri",
+      "passed": true,
+      "expected": "SensorInputValidationError (kontrollü reddetme)",
+      "actual": "Kontrollü hata üretildi: Fiziksel olarak geçersiz değer: 'Motor_RPM' negatif olamaz (alınan: -500.0).",
+      "reconstruction_error": null,
+      "threshold": null,
+      "details": "Fiziksel olarak geçersiz negatif motor devri model çağrısından önce yakalandı."
+    },
+    {
+      "scenario_id": 5,
+      "name": "Eksik sensör bilgisi",
+      "passed": true,
+      "expected": "SensorInputValidationError (eksik alan bildirimi)",
+      "actual": "Kontrollü hata üretildi: Eksik sensör bilgisi tespit edildi. Zorunlu alan(lar) eksik veya boş: Pressure",
+      "reconstruction_error": null,
+      "threshold": null,
+      "details": "Eksik sensör alanı açıkça raporlanarak kontrolsüz çökme önlendi."
+    },
+    {
+      "scenario_id": 6,
+      "name": "Sayısal sensör alanına metin girilmesi",
+      "passed": true,
+      "expected": "SensorInputValidationError (metin girişi reddi)",
+      "actual": "Kontrollü hata üretildi: Sayısal olmayan metin girişi: 'Temperature' sensör alanı sayısal olmalıdır, metin değer kabul edilmez (alınan: 'yuksek_sicaklik').",
+      "reconstruction_error": null,
+      "threshold": null,
+      "details": "Metin değeri sayısal doğrulama katmanında kontrollü şekilde reddedildi."
+    },
+    {
+      "scenario_id": 7,
+      "name": "Sensör değerlerinin tamamının sıfır olması",
+      "passed": true,
+      "expected": "Anomali (is_anomaly=1, hata > eşik)",
+      "actual": "Anomali (is_anomaly=1)",
+      "reconstruction_error": 9.184865016524954,
+      "threshold": 0.1116227659966714,
+      "details": "Tüm sensörlerin 0 olması (sensör kopması / duruş / ölçüm kaybı uç durumu) normal dağılımdan büyük sapma gösterdiği için anomali olarak tespit edildi."
+    },
+    {
+      "scenario_id": 8,
+      "name": "Aynı sensör, farklı Maintenance_Note ve Archived_Task (2 makine)",
+      "passed": true,
+      "expected": "Birebir eşit yeniden oluşturma hatası (fark=0.0) ve aynı anomali kararı",
+      "actual": "MCH-01: Normal (MSE=0.005898) | MCH-12: Normal (MSE=0.005898) | Fark=0.000e+00",
+      "reconstruction_error": 0.005898186964754952,
+      "threshold": 0.1116227659966714,
+      "details": "Teknik gerekçe: Record_ID, Machine_ID, Maintenance_Note ve Archived_Task idari/metinsel meta veriler olup fiziksel sensör ölçümü taşımaz. Ön işleme ve çıkarım (predict.py) aşamalarında yalnızca 6 sayısal sensör özelliği modele iletildiği için aynı fiziksel sensör değerlerine sahip iki makine birebir aynı ölçekli girdi vektörüne, aynı yeniden oluşturma hatasına ve aynı anomali kararına sahiptir."
+    }
+  ]
+}

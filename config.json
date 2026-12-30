@@ -1,0 +1,49 @@
+{
+  "selected_model_key": "mse",
+  "selected_model_label": "Model A (MSE)",
+  "selected_model_name": "autoencoder_mse",
+  "loss_name": "MeanSquaredError",
+  "huber_delta": null,
+  "selection_criterion": "lowest_validation_reconstruction_mse",
+  "reconstruction_error_metric": "MSE",
+  "threshold_percentile": 95.0,
+  "threshold": 0.1116227659966714,
+  "validation_reconstruction_mse": 0.04030645222091849,
+  "validation_reconstruction_mae": 0.14878446125684097,
+  "test_metrics": {
+    "accuracy": 0.973333,
+    "precision": 0.925926,
+    "recall": 1.0,
+    "f1_score": 0.961538,
+    "test_recon_mse": 6.254814,
+    "test_recon_mae": 1.193548,
+    "test_normal_recon_mse": 0.040311,
+    "test_anomaly_recon_mse": 18.683819
+  },
+  "feature_columns": [
+    "Temperature",
+    "Vibration",
+    "Pressure",
+    "Motor_RPM",
+    "Current",
+    "Working_Hours"
+  ],
+  "excluded_columns": [
+    "Record_ID",
+    "Machine_ID",
+    "Is_Anomaly",
+    "Maintenance_Note",
+    "Archived_Task"
+  ],
+  "model_path": "models/anomaly_model.keras",
+  "scaler_path": "models/scaler.pkl",
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "epochs": 20,
+    "batch_size": 32,
+    "huber_delta": 1.0
+  },
+  "random_state": 42,
+  "total_parameters": 6217
+}

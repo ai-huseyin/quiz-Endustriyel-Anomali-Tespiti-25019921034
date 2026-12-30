@@ -1,0 +1,7 @@
+tensorflow
+numpy<2.5
+pandas
+scikit-learn
+matplotlib
+seaborn
+joblib
